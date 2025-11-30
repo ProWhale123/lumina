@@ -1,22 +1,19 @@
-// frontend/astro.config.mjs
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
-import node from '@astrojs/node';
-
 import netlify from '@astrojs/netlify';
 
+// https://astro.build/config
 export default defineConfig({
-  integrations: [react(), node({
-    mode: 'standalone'
-  })],
-
-  // EZ A LÉNYEG! Mostantól szerverként viselkedünk.
+  // Csak a React kell ide, a node() NEM!
+  integrations: [react()],
+  
   output: 'server',
-
+  
+  // Itt mondjuk meg, hogy Netlify-t használunk
+  adapter: netlify(),
+  
   vite: {
     plugins: [tailwindcss()],
-  },
-
-  adapter: netlify()
+  }
 });
