@@ -1,0 +1,112 @@
+---
+import { sanityClient, urlFor } from '../lib/sanity';
+import AddToCart from '../components/AddToCart';
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Categories from '../components/Categories.astro';
+import Newsletter from '../components/Newsletter.astro';
+import Marquee from '../components/Marquee.astro'; // Ha megcsináltad a szalagot
+
+// Adatok lekérése
+const products = await sanityClient.fetch(`*[_type == "product"]{
+  _id,
+  name,
+  price,
+  image,
+  slug,
+  description
+}`);
+---
+
+<Layout>
+  <Hero />
+
+  <div class="bg-zinc-900 text-white py-12 border-b border-zinc-800">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-zinc-700">
+      <div class="p-4">
+        <p class="text-3xl font-bold text-amber-500 mb-1">5 év</p>
+        <p class="text-zinc-400 text-sm uppercase tracking-widest">Garancia mindenre</p>
+      </div>
+      <div class="p-4">
+        <p class="text-3xl font-bold text-amber-500 mb-1">Ingyen</p>
+        <p class="text-zinc-400 text-sm uppercase tracking-widest">Szállítás 50e Ft felett</p>
+      </div>
+      <div class="p-4">
+        <p class="text-3xl font-bold text-amber-500 mb-1">100%</p>
+        <p class="text-zinc-400 text-sm uppercase tracking-widest">Fenntartható anyagok</p>
+      </div>
+    </div>
+  </div>
+
+  <Categories />
+
+  <main id="products" class="max-w-7xl mx-auto px-6 py-24">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+      <div>
+        <h2 class="text-3xl md:text-4xl font-bold text-zinc-900">Kiemelt Darabok</h2>
+        <p class="text-zinc-500 mt-2 max-w-xl">Minden lámpánk kézzel készül, odafigyelve a legapróbb részletekre is.</p>
+      </div>
+      <a href="#" class="hidden md:block text-zinc-900 font-medium hover:text-amber-600 transition-colors border-b border-zinc-900 pb-1">
+        Teljes katalógus &rarr;
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-10">
+      {products.map((product) => (
+        <div class="group flex flex-col h-full relative">
+          
+          <div class="relative w-full aspect-[4/5] bg-zinc-100 rounded-sm overflow-hidden mb-6">
+            {/* Csak akkor rakunk linket, ha van slug. Ha nincs, nem törik el az oldal. */}
+            {product.slug?.current ? (
+              <a href={`/product/${product.slug.current}`} class="block w-full h-full">
+                {product.image && (
+                  <img 
+                    src={urlFor(product.image).width(800).height(1000).url()} 
+                    alt={product.name}
+                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-in-out"
+                  />
+                )}
+              </a>
+            ) : (
+               /* Ha nincs slug, csak a képet mutatjuk link nélkül (biztonsági fallback) */
+               product.image && (
+                  <img 
+                    src={urlFor(product.image).width(800).height(1000).url()} 
+                    alt={product.name}
+                    class="w-full h-full object-cover object-center"
+                  />
+               )
+            )}
+
+            <div class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-2 group-hover:translate-y-0 z-20">
+               <AddToCart client:visible product={product} />
+            </div>
+          </div>
+
+          <div class="flex justify-between items-start mt-auto">
+            <div>
+              <h3 class="text-lg font-bold text-zinc-900 leading-tight">
+                {product.slug?.current ? (
+                  <a href={`/product/${product.slug.current}`} class="hover:text-amber-600 transition-colors">
+                    {product.name}
+                  </a>
+                ) : (
+                  <span>{product.name}</span>
+                )}
+              </h3>
+              <p class="mt-1 text-sm text-zinc-500 line-clamp-2">
+                {product.description ? product.description : 'Modern design'}
+              </p>
+            </div>
+            <p class="text-lg font-bold text-zinc-900 whitespace-nowrap ml-4">
+              {product.price.toLocaleString('hu-HU')} Ft
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </main>
+
+  <Newsletter />
+
+</Layout>

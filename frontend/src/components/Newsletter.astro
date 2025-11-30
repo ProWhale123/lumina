@@ -1,0 +1,31 @@
+<section class="bg-zinc-900 text-white py-24 overflow-hidden relative">
+  <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-amber-500 rounded-full blur-3xl opacity-10"></div>
+  <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-indigo-500 rounded-full blur-3xl opacity-10"></div>
+
+  <div class="relative max-w-4xl mx-auto px-6 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold mb-6">Csatlakozz a Lumina Clubhoz</h2>
+    <p class="text-zinc-400 mb-10 text-lg leading-relaxed max-w-2xl mx-auto">
+      Iratkozz fel hírlevelünkre, és elsőként értesülj az új kollekciókról. 
+      Ráadásul egy <span class="text-white font-semibold">10% kedvezményre jogosító kupont</span> is küldünk az első vásárlásodhoz.
+    </p>
+
+    <form class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" onsubmit="event.preventDefault(); alert('Köszönjük a feliratkozást! (Demo)');">
+      <input 
+        type="email" 
+        placeholder="email@cimem.hu" 
+        class="flex-1 px-6 py-4 rounded-sm bg-zinc-800 border border-zinc-700 text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all"
+        required
+      />
+      <button 
+        type="submit" 
+        class="px-8 py-4 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-sm transition-colors shadow-lg shadow-amber-900/20"
+      >
+        Feliratkozás
+      </button>
+    </form>
+
+    <p class="mt-6 text-xs text-zinc-500">
+      Nem küldünk spam-et. Bármikor leiratkozhatsz.
+    </p>
+  </div>
+</section>
