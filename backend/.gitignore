@@ -27,3 +27,15 @@
 
 # Dotenv and similar local-only files
 *.local
+
+
+node_modules
+.DS_Store
+dist
+.env
+.astro
+.vercel
+.netlify
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
