@@ -1,0 +1,14 @@
+[build]
+  # Megmondjuk neki, hogy minden a 'frontend' mappában történik
+  base = "frontend"
+  
+  # A kész fájlok ide fognak kerülni a build után
+  publish = "dist"
+  
+  # Ezzel a paranccsal kell építeni
+  command = "npm run build"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
